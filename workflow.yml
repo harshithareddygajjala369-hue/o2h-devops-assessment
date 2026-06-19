@@ -1,0 +1,29 @@
+name: Build Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: npm install
+        working-directory: ./app
+
+      - name: Run Tests
+        run: echo "No tests configured"
+
+      - name: Build Docker Image
+        run: docker build -t o2h-app .
